@@ -4,9 +4,8 @@ class Solution:
         res = [0] * n
 
         sorted_score = sorted(score, reverse=True)
-        print(sorted_score)
         athlete_rank = {key: str(i + 1) for i, key in enumerate(sorted_score)}
-        print(athlete_rank)
+        
 
         for i in range(n):
             if athlete_rank[score[i]] == "1":
