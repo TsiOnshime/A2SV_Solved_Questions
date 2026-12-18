@@ -6,41 +6,18 @@
 #         self.right = right
 class Solution:
     def sumRootToLeaf(self, root: TreeNode | None) -> int:
-        _sum = 0
-        def change_binary_to_decimal(binary):
-            
-            binary = "".join(binary)
-            
-            n = len(binary)
-            decimal = 0
+        def dfs(node, current):
+            if not node:
+                return 0
 
-            for i in range(n):
-                if int(binary[i]) ==  1:
-                    decimal += 2 ** (n - i - 1)
+            value = (current << 1) | node.val
 
-            return decimal
-            
-        def sum_nums(root, binary):
-            nonlocal _sum
-
-            if not root:
-                return
-
-            binary.append(str(root.val))
-
-            if not root.left and not root.right:
-                _sum += change_binary_to_decimal(binary)
-                binary.pop()
-                return
-
-            sum_nums(root.left, binary)
-            sum_nums(root.right, binary)
-
-            binary.pop()
-
-        sum_nums(root, [])
-        return _sum
-
+            if node.left == None and node.right == None:
+                return value
+            return dfs(node.left, value) + dfs(node.right, value)
+        
+        return dfs(root, 0)
+        
 
 
 
