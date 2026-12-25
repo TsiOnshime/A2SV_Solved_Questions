@@ -12,27 +12,24 @@ class Solution:
             if 0 <= nr < rows and 0 <= nc < cols and (nr, nc) not in visited and heights[nr][nc] >= heights[cr][cc]:
                 return True
             return False
-        def bfs(r, c, visited):
+        
+        def dfs(r, c, visited):
             if (r, c) in visited:
-                return 
-            queue = deque()
-            queue.append((r, c))
-            visited.add((r, c))
+                return
+            visited.add((r, c)) 
+            for dr, dc in directions:
+                nr, nc = r + dr, c + dc
+                if is_valid((nr, nc), (r, c), visited):
+                    dfs(nr, nc, visited)
 
-            while queue:
-                cr, cc = queue.popleft()
-                for dr, dc in directions:
-                    nr, nc = dr + cr, dc + cc
-                    if is_valid((nr,nc), (cr, cc), visited):
-                        queue.append((nr,nc))
-                        visited.add((nr, nc))
+
 
         for c in range(cols):
-            bfs(0, c, pacific)
-            bfs(rows - 1, c, atlantic)
+            dfs(0, c, pacific)
+            dfs(rows - 1, c, atlantic)
         for r in range(rows):
-            bfs(r, 0, pacific)
-            bfs(r, cols - 1, atlantic)
+            dfs(r, 0, pacific)
+            dfs(r, cols - 1, atlantic)
 
         for r in range(rows):
             for c in range(cols):
@@ -40,3 +37,7 @@ class Solution:
                     res.append([r, c])
 
         return res
+
+# Synced seamlessly with LeetHub Pro
+# Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+# Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
